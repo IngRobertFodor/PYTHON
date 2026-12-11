@@ -14,6 +14,7 @@
 7. [Sets](#sets)
 8. [Dictionaries](#dictionaries)
 9. [Functions](#functions)
+10. [Generators](#generators)
 ---
 
 ## Basics
@@ -804,6 +805,64 @@ assert diagonal_winner([
     ['O', 'O', 'X']
 ]) == False    # X has a full row, but no diagonal
 ```
+
+---
+
+## Generators
+
+**Theory:** A generator is a function that produces values **one at a time** instead of returning them all at once. Use `yield` instead of `return`. At `yield` the function hands out the current value and **pauses**, remembering where it stopped (including its local variables). The next request continues right after the `yield`.
+
+> 💡 A normal function ends at `return` and gives back **one** value. A generator uses `yield` instead, so it can hand out **many** values and continue where it stopped (see [`return`](#return)).
+
+**Lazy evaluation:** calling a generator function does not run its code – it only creates a generator object. Values are computed only when requested (via `next()` or a `for` loop).
+
+**Saves memory:** a `list` of 10 000 000 numbers sits in memory all at once; a generator computes just one value at a time.
+
+### Getting values with `next()`
+
+```python
+def even_numbers(limit):
+    for number in range(0, limit + 1):
+        if number % 2 == 0:
+            yield number
+
+gen = even_numbers(10)    # nothing is executed yet, just a generator object
+
+print(next(gen))   # 0
+print(next(gen))   # 2
+print(next(gen))   # 4
+```
+
+> 💡 `next()` is useful when you need only one or a few values (e.g. the first record). When the generator has no more values, `next()` raises `StopIteration`.
+
+### Getting values with a `for` loop
+
+```python
+def multiples_of_three(limit):
+    for number in range(0, limit + 1):
+        if number % 3 == 0:
+            yield number
+
+for multiple in multiples_of_three(15):
+    print(multiple)    # 0 / 3 / 6 / 9 / 12 / 15
+```
+
+`for` calls `next()` for you and stops automatically when the generator runs out of values (it catches `StopIteration`). Each iteration resumes the generator after the last `yield`, finds the next multiple, hands it out and pauses again.
+
+| | Use when |
+|---|---|
+| `next(gen)` | you need one or a few specific values |
+| `for x in gen` | you want to go through all the values |
+
+### `yield` vs `return`
+
+| | `return` | `yield` |
+|---|---|---|
+| Function | ends | pauses, can continue later |
+| Values | one | many, one at a time |
+| Result | the value | a generator object |
+
+> 💡 A generator can be used only once – after it is exhausted, you have to create a new one: `gen = even_numbers(10)`.
 
 ---
 
