@@ -1,24 +1,25 @@
 ﻿=====================================================================
   PDF PASSWORD CONVERTER - SECURITY FIX UPGRADE INSTRUCTIONS
-  Fix: pypdf CVE-2026-115580, CVE-2026-115585, CVE-2026-115572
-       (High Severity)
+  Fix: pypdf CVE-2026-150312 (High Severity)
+       Excessive memory use through crafted CMap entries
 =====================================================================
 
 WHAT CHANGED
 ------------
 requirements.txt was updated:
-  BEFORE: pypdf~=6.18.1
-  AFTER:  pypdf~=6.21.2  (>=6.21.2, <6.22.0)
+  BEFORE: pypdf~=6.21.2
+  AFTER:  pypdf~=7.2  (>=7.2, <8.0)
 
-The constraint ~=6.21.2 resolves all three High-severity CVEs reported
-by GitHub Security Alert (week of Oct 27 - Nov 3, 2026) and continues
-to allow automatic patch updates within the 6.21.x series.
+The constraint ~=7.2 resolves the High-severity CVE reported by
+GitHub Security Alert (week of Dec 22 - Dec 29, 2026) and continues
+to allow automatic minor/patch updates within the 7.x series.
 
-All CVEs fixed in >= 6.21.2:
-  - CVE-2026-115580  (High)
-  - CVE-2026-115585  (High)
-  - CVE-2026-115572  (High)
-  - All prior CVEs from 6.18.x and 6.16.x alerts remain patched.
+All CVEs fixed in >= 7.2.0:
+  - CVE-2026-150312  (High)
+  - All prior CVEs from 6.21.x, 6.18.x and 6.16.x alerts remain patched.
+
+Dependabot (.github/dependabot.yml in the repository root) now opens a
+Pull Request when a new pypdf version is released.
 
 
 HOW TO APPLY THE FIX
@@ -27,7 +28,7 @@ HOW TO APPLY THE FIX
 Option A: Using system Python / pip
 ------------------------------------
 1. Open a Command Prompt in this project folder
-2. Run: pip install --force-reinstall "pypdf~=6.21.2"
+2. Run: pip install --force-reinstall "pypdf~=7.2"
 3. Verify: pip show pypdf
 
 Option B: Using install_dependencies.bat (reinstall all dependencies)
@@ -39,7 +40,7 @@ Option B: Using install_dependencies.bat (reinstall all dependencies)
 Option C: Using the bundled WinPython
 --------------------------------------
 1. Open a Command Prompt in this project folder
-2. Run: WinPython\python-3.x.x.amd64\Scripts\pip.exe install --force-reinstall "pypdf~=6.21.2"
+2. Run: WinPython\python-3.x.x.amd64\Scripts\pip.exe install --force-reinstall "pypdf~=7.2"
 3. Verify: WinPython\python-3.x.x.amd64\Scripts\pip.exe show pypdf
 
 
@@ -50,8 +51,8 @@ After installation, check:
 
 Expected output:
   Name: pypdf
-  Version: 6.21.x  (6.21.2 or any later 6.21.x patch release)
-  (At time of writing, latest 6.21.x is 6.21.4 - released 2026-10-28)
+  Version: 7.x  (7.2.0 or any later 7.x release)
+  (At time of writing, latest is 7.4.2)
 
 
 REBUILD THE EXE (if distributing as standalone application)

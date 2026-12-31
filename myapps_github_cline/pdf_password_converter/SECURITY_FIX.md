@@ -1,6 +1,35 @@
 ﻿# Security Fix: pypdf Vulnerabilities
 
-## Latest Fix (Nov 2026)
+## Latest Fix (Dec 2026)
+
+- Package: pypdf
+- Severity: HIGH
+- Type: Excessive memory use through crafted CMap entries (DoS)
+- CVEs: CVE-2026-150312
+- Affected versions: pypdf < 7.2.0
+- Fixed in: pypdf >= 7.2.0
+
+### Fix Applied
+
+File: requirements.txt
+Before: pypdf~=6.21.2
+After:  pypdf~=7.2  (>=7.2, <8.0 -- allows minor/patch updates within 7.x)
+
+Installed version after fix: pypdf 7.4.2 (major upgrade 6.x -> 7.x).
+All 12 tests in test_app.py passed after the upgrade (no code changes needed).
+
+Source: GitHub Security Alert digest, week of Dec 22 - Dec 29, 2026
+
+### Permanent Prevention
+
+File: .github/dependabot.yml (repository root)
+Dependabot version updates are enabled for this project (weekly, pip).
+New pypdf releases arrive as Pull Requests, so no manual requirements.txt
+edit is needed when the next advisory is published -- just review and merge.
+
+---
+
+## Previous Fix (Nov 2026)
 
 - Package: pypdf
 - Severity: HIGH
