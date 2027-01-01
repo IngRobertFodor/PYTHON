@@ -1,4 +1,4 @@
 comtypes==1.4.8
 pypdf~=7.2
-keyring==25.6.0
+keyring==25.7.0
 pyinstaller>=6.15.0
